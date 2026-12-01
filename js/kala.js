@@ -16,7 +16,7 @@
     });
     let d = 0; $$(`${heroSel} .rv`).forEach(el => { el.style.setProperty('--d', d++); });
   };
-  const abrirHero = () => $$(`${heroSel} .rv`).forEach(el => el.classList.add('visto'));
+  const abrirHero = () => { $(heroSel)?.classList.add('entra'); setTimeout(() => $$(`${heroSel} .rv`).forEach(el => el.classList.add('visto')), 550); };
   observar();
 
   /* ---------- intro ---------- */

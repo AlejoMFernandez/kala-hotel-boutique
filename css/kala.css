@@ -75,6 +75,17 @@ h1,h2{font-family:var(--t);font-weight:400;margin:0;line-height:1.04;letter-spac
 .hb-ph{fill:#E4F6FA;animation:ph 1.4s ease-in-out infinite alternate}
 @keyframes ph{to{fill:#CDEDF4}}
 .heroB{display:none}
+/* entrada de KALÁ: cada letra se pinta de un trazo, la foto se acomoda y caen las gotas */
+.js .heroB mask path{stroke-dasharray:1 1;stroke-dashoffset:1}
+.js .heroB.entra mask path{stroke-dashoffset:0;transition:stroke-dashoffset 1s cubic-bezier(.65,0,.25,1) var(--d,0ms)}
+.hb-foto{transform-box:fill-box;transform-origin:center}
+.js .heroB .hb-foto{scale:1.22}
+.js .heroB.entra .hb-foto{scale:1;transition:scale 1.6s cubic-bezier(.2,.7,.2,1) var(--d,0ms),transform .6s cubic-bezier(.3,.6,.3,1)}
+.hb-gota,.hb-tilde{transform-box:fill-box;transform-origin:center bottom}
+.js .heroB .hb-gota,.js .heroB .hb-tilde{opacity:0;transform:translateY(-34px) scale(.6)}
+.js .heroB.entra .hb-gota{opacity:1;transform:none;transition:opacity .25s ease 1.05s,transform .7s cubic-bezier(.3,1.6,.5,1) 1.05s}
+.js .heroB.entra .hb-gota2{transition-delay:1.25s,1.25s}
+.js .heroB.entra .hb-tilde{opacity:1;transform:none;transition:opacity .25s ease 1.4s,transform .6s cubic-bezier(.3,1.6,.5,1) 1.4s}
 .heroB__texto{display:grid;justify-items:center;max-width:760px}
 .heroB__titulo{font-size:clamp(34px,5.2vw,78px);margin:0 0 14px}
 .heroB__bajada{margin:0 0 24px;max-width:44ch}
