@@ -57,7 +57,7 @@
     suite:   { nombre: 'Suite Superior', foto: 'img/k075-800.webp', precio: 168, detalle: 'super king + individual · balcón' },
     estudio: { nombre: 'Estudio al jardín', foto: 'img/k035-800.webp', precio: 152, detalle: 'con cocina · vista al jardín' },
   };
-  const MIN_NOCHES = 2, MAIL = 'reservas@kalahotel.com'; // hoy reservan por mail (no publican WhatsApp)
+  const MIN_NOCHES = 2, WA = '59894901100'; // WhatsApp publicado en kalahotel.com/hab
   const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
   const DS = ['dom','lun','mar','mié','jue','vie','sáb'];
   const pad = n => String(n).padStart(2, '0');
@@ -171,7 +171,6 @@
     function fCorta(f) { const d = deIso(f); return `${DS[d.getDay()]} ${d.getDate()} ${MESES[d.getMonth()].slice(0, 3)}`; }
     function mostrarFlota() {
       const H0 = HABS[st.hab], n = noches(st.ini, st.sal), total = n * H0.precio;
-      const asunto = `Reserva ${H0.nombre} · ${fCorta(st.ini)} al ${fCorta(st.sal)}`;
       const txt = `Hola Kalá! Quería reservar la ${H0.nombre} del ${fCorta(st.ini)} al ${fCorta(st.sal)} (${n} noches). ¿Está disponible?`;
       flotaIn.innerHTML = `
         <img class="flota__foto" src="${H0.foto}" alt="" width="84" height="84">
@@ -179,7 +178,7 @@
         <p class="flota__fechas">${n} noches · ${fCorta(st.ini)} → ${fCorta(st.sal)}<br>${H0.detalle}</p>
         <div class="flota__pie">
           <p class="flota__total">${dinero(total)}<small>${dinero(H0.precio)} la noche</small></p>
-          <a class="persiana" href="mailto:${MAIL}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(txt)}"><span>Pedir la reserva</span></a>
+          <a class="persiana" href="https://wa.me/${WA}?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener"><span class="largo">Reservar por WhatsApp</span><span class="corto">Reservar</span></a>
         </div>`;
       flotaIn.querySelector('.flota__foto')?.addEventListener('load', (e) => { e.target.style.animation = 'none'; }, { once: true });
       flota.hidden = false; guia.hidden = true;
@@ -197,9 +196,241 @@
       $$('.toalla').forEach(x => x.setAttribute('aria-checked', String(x === b)));
       st.hab = b.dataset.hab; cerrarFlota();
     }));
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !flota.hidden) cerrarFlota(); });
+    
     document.addEventListener('pointerdown', (e) => { if (!flota.hidden && !e.target.closest('.pileta')) cerrarFlota(); });
     pintar();
+    window.KALA_pileta = { elegir(h) { const b = $(`.toalla[data-hab="${h}"]`, pileta); if (b && st.hab !== h) b.click(); } };
+  }
+
+  /* ---------- arrastre con mouse para pistas con scroll-snap (con el dedo ya es nativo) ---------- */
+  const finoMouse = matchMedia('(hover:hover) and (pointer:fine)').matches;
+  function arrastre(pista, cont) {
+    if (!finoMouse) return;
+    let id = null, x0 = 0, s0 = 0, mov = false;
+    pista.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      id = e.pointerId; x0 = e.clientX; s0 = pista.scrollLeft; mov = false;
+    });
+    addEventListener('pointermove', (e) => {
+      if (id === null || e.pointerId !== id) return;
+      const dx = e.clientX - x0;
+      if (!mov && Math.abs(dx) > 6) { mov = true; cont.classList.add('arrastra'); }
+      if (mov) { e.preventDefault(); pista.scrollLeft = s0 - dx; }
+    });
+    addEventListener('pointerup', (e) => {
+      if (id === null || e.pointerId !== id) return; id = null;
+      if (!mov) return;
+      const w = pista.clientWidth, dx = e.clientX - x0;
+      const i = Math.max(0, Math.round(s0 / w) + (dx < -40 ? 1 : dx > 40 ? -1 : 0));
+      const izq = pista.scrollLeft;
+      cont.classList.remove('arrastra');
+      pista.scrollLeft = izq; pista.scrollTo({ left: i * w, behavior: 'smooth' });
+      setTimeout(() => { mov = false; }, 0);
+    });
+    pista.addEventListener('click', (e) => { if (mov) { e.preventDefault(); e.stopPropagation(); } }, true);
+    pista.addEventListener('dragstart', (e) => e.preventDefault());
+  }
+  const indice = (pista) => Math.round(pista.scrollLeft / Math.max(1, pista.clientWidth));
+
+  /* ---------- popups (dialog) ---------- */
+  const abrir = (d) => { if (!d.open) { d.showModal(); H.classList.add('dialogo'); } };
+  $$('dialog').forEach(d => {
+    d.addEventListener('close', () => { if (!$$('dialog').some(x => x.open)) H.classList.remove('dialogo'); });
+    d.addEventListener('click', (e) => {
+      if (e.target.closest('[data-cerrar-dialogo]')) { d.close(); return; }
+      if (e.target === d && d.classList.contains('fechas')) { // clic en el fondo
+        const r = d.getBoundingClientRect();
+        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close();
+      }
+    });
+  });
+
+  /* ---------- visor de fotos (compartido) ---------- */
+  const visor = $('#visor');
+  const vPista = $('[data-visor-pista]', visor), vTit = $('[data-visor-tit]', visor), vN = $('[data-visor-n]', visor);
+  let vTotal = 0;
+  function verFotos(fotos, i, titulo) {
+    vTotal = fotos.length; vTit.textContent = titulo;
+    vPista.innerHTML = fotos.map((f, k) => `<figure><img src="${f.grande}" alt="${f.alt}" width="${f.w}" height="${f.h}" ${Math.abs(k - i) > 1 ? 'loading="lazy"' : ''} decoding="async" draggable="false"></figure>`).join('');
+    abrir(visor);
+    vPista.style.scrollBehavior = 'auto';
+    requestAnimationFrame(() => { vPista.scrollLeft = i * vPista.clientWidth; vPista.style.scrollBehavior = ''; marcarVisor(); vPista.focus({ preventScroll: true }); });
+  }
+  function marcarVisor() {
+    const i = indice(vPista); vN.textContent = `${i + 1} / ${vTotal}`;
+    $('[data-visor-paso="-1"]', visor).disabled = i <= 0;
+    $('[data-visor-paso="1"]', visor).disabled = i >= vTotal - 1;
+  }
+  vPista.addEventListener('scroll', () => requestAnimationFrame(marcarVisor), { passive: true });
+  $$('[data-visor-paso]', visor).forEach(b => b.addEventListener('click', () => {
+    vPista.scrollTo({ left: (indice(vPista) + Number(b.dataset.visorPaso)) * vPista.clientWidth, behavior: 'smooth' });
+  }));
+  visor.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      vPista.scrollTo({ left: (indice(vPista) + (e.key === 'ArrowRight' ? 1 : -1)) * vPista.clientWidth, behavior: 'smooth' });
+    }
+  });
+  arrastre(vPista, visor);
+
+  /* ---------- habitaciones: carrusel tipo Booking ---------- */
+  $$('[data-car]').forEach(car => {
+    const pista = $('[data-pista]', car), total = Number(car.dataset.total);
+    const dots = $$('.car__dots i', car), num = $('[data-i]', car);
+    const fl = $$('.car__fl', car);
+    const marcar = () => {
+      const i = Math.min(total - 1, indice(pista));
+      num.textContent = i + 1;
+      dots.forEach((d, k) => d.classList.toggle('on', k === i));
+      fl[0].disabled = i <= 0; fl[1].disabled = i >= total - 1;
+    };
+    pista.addEventListener('scroll', () => requestAnimationFrame(marcar), { passive: true });
+    fl.forEach(b => b.addEventListener('click', (e) => {
+      e.stopPropagation();
+      pista.scrollTo({ left: (indice(pista) + Number(b.dataset.paso)) * pista.clientWidth, behavior: 'smooth' });
+    }));
+    pista.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); pista.scrollTo({ left: (indice(pista) + (e.key === 'ArrowRight' ? 1 : -1)) * pista.clientWidth, behavior: 'smooth' }); }
+      if (e.key === 'Enter') abrirVisorHab(indice(pista));
+    });
+    arrastre(pista, car);
+    const fotos = $$('img', pista).map(im => ({ grande: im.getAttribute('src').replace('-800.webp', '-1400.webp'), alt: im.alt, w: im.width, h: im.height }));
+    const abrirVisorHab = (i) => verFotos(fotos, i, car.dataset.nombre);
+    pista.addEventListener('click', () => abrirVisorHab(indice(pista)));
+    $$('[data-grande]', car.closest('.hab')).forEach(b => b.addEventListener('click', () => abrirVisorHab(b.classList.contains('hab__fotos') ? 0 : indice(pista))));
+    marcar();
+  });
+
+  /* ¿Cuántos son? */
+  $$('[data-cuantos]').forEach(b => b.addEventListener('click', () => {
+    const ya = b.getAttribute('aria-pressed') === 'true';
+    $$('[data-cuantos]').forEach(x => x.setAttribute('aria-pressed', 'false'));
+    const n = ya ? 0 : Number(b.dataset.cuantos);
+    if (n) b.setAttribute('aria-pressed', 'true');
+    $$('.hab').forEach(h => h.classList.toggle('no-entra', n > Number(h.dataset.cap)));
+  }));
+
+  /* Ver fechas → la pileta en un popup */
+  const fechas = $('#fechas');
+  $$('[data-fechas]').forEach(b => b.addEventListener('click', () => {
+    window.KALA_pileta?.elegir(b.dataset.fechas);
+    abrir(fechas);
+    fechas.scrollTop = 0;
+  }));
+
+  /* ---------- WOW: un día en Kalá ---------- */
+  const MOM = [
+    { fin: 'IMÉRA', hora: '8:00 · Buenos días', gr: 'Καλημέρα', txt: 'Desayuno buffet de 8:00 a 11:00 hs: jugo exprimido, frutas, croissants y huevos, adentro o afuera frente al jardín.' },
+    { fin: 'Ó BÁNIO', hora: '11:00 · Buen baño', gr: 'Καλό μπάνιο', txt: 'La pileta entre palmeras y buganvilias, con reposeras al sol y el jardín alrededor.' },
+    { fin: 'Ó DRÓMO', hora: '14:00 · Buen camino', gr: 'Καλό δρόμο', txt: 'Bicis sin cargo para bajar a playa Montoya o seguir hasta el puente de La Barra.' },
+    { fin: 'ISPÉRA', hora: '19:00 · Buenas tardes', gr: 'Καλησπέρα', txt: 'El sol cae detrás de los pinos de Altos de Montoya. Sauna, y después a cenar a La Barra.' },
+    { fin: 'INÍJTA', hora: '22:00 · Buenas noches', gr: 'Καληνύχτα', txt: 'La pileta se ilumina y la casa blanca se apaga despacio. Mañana, otra vez kaliméra.' },
+  ];
+  const escena = $('[data-escena]');
+  if (escena) {
+    const fotosE = $$('.escena__foto', escena), botones = $$('[data-momento]', escena), sol = $('[data-sol]', escena);
+    const fin = $('[data-fin]', escena), hora = $('[data-hora]', escena), gr = $('[data-gr]', escena), txt = $('[data-txt]', escena);
+    let act = 0, auto = null, quieto = false;
+    const ponerSol = () => {
+      const b = botones[act], lr = b.parentElement.getBoundingClientRect(), br = b.getBoundingClientRect();
+      sol.style.left = (br.left - lr.left + br.width / 2) + 'px';
+      sol.classList.toggle('tarde', act === 3); sol.classList.toggle('noche', act === 4);
+    };
+    const reanim = (el) => { el.classList.remove('cambia'); void el.offsetWidth; el.classList.add('cambia'); };
+    function ir(n) {
+      n = (n + MOM.length) % MOM.length; if (n === act) return;
+      const m = MOM[n];
+      fotosE.forEach(f => f.classList.remove('entra'));
+      const nueva = fotosE[n];
+      nueva.classList.add('entra');
+      nueva.addEventListener('animationend', function fin_() {
+        nueva.removeEventListener('animationend', fin_);
+        fotosE.forEach(f => f.classList.toggle('on', f === nueva)); nueva.classList.remove('entra');
+      });
+      act = n;
+      fin.innerHTML = [...m.fin].map((c, k) => c === ' ' ? ' ' : `<i style="--k:${k}">${c}</i>`).join('');
+      hora.textContent = m.hora; gr.textContent = m.gr; txt.textContent = m.txt;
+      reanim(hora); reanim(gr); reanim(txt);
+      botones.forEach((b, k) => b.setAttribute('aria-selected', String(k === n)));
+      ponerSol();
+    }
+    const parar = () => { quieto = true; clearInterval(auto); auto = null; };
+    botones.forEach((b, k) => b.addEventListener('click', () => { parar(); ir(k); }));
+    // arrastrar o deslizar de costado
+    let x0 = null, y0 = 0;
+    escena.addEventListener('pointerdown', (e) => { if (e.target.closest('button')) return; x0 = e.clientX; y0 = e.clientY; if (e.pointerType === 'mouse') escena.classList.add('arrastra'); });
+    const soltar = (e) => {
+      escena.classList.remove('arrastra');
+      if (x0 === null) return; const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) { parar(); ir(act + (dx < 0 ? 1 : -1)); }
+    };
+    escena.addEventListener('pointerup', soltar);
+    escena.addEventListener('pointercancel', () => { x0 = null; escena.classList.remove('arrastra'); });
+    escena.addEventListener('dragstart', (e) => e.preventDefault());
+    escena.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { parar(); ir(act + (e.key === 'ArrowRight' ? 1 : -1)); botones[act].focus(); } });
+    // pasa solo mientras se ve, hasta que la persona la toca
+    const calma = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !quieto && !calma && !auto) auto = setInterval(() => ir(act + 1), 5200);
+      else if (!e.isIntersecting && auto) { clearInterval(auto); auto = null; }
+    }, { threshold: .55 }).observe(escena);
+    addEventListener('resize', ponerSol); ponerSol();
+    document.fonts?.ready.then(ponerSol);
+  }
+
+  /* ---------- la casa, rincón por rincón ---------- */
+  const mos = $('[data-mos]'), CASA = window.CASA || {};
+  function lugar(k) {
+    const L = CASA[k]; if (!L || !mos) return;
+    const n = L.fotos.length;
+    mos.classList.toggle('mos--4', n === 4);
+    const vis = Math.min(5, n);
+    mos.innerHTML = L.fotos.map(([w, h], i) => {
+      const s = `img/c/${k}-${String(i + 1).padStart(2, '0')}`;
+      return `<button type="button" class="mos__f" style="--k:${Math.min(i, 5)}" data-i="${i}" aria-label="${L.nombre}, foto ${i + 1} de ${n}: ver en grande">
+        <img src="${s}-800.webp" alt="" width="${w}" height="${h}" loading="lazy" decoding="async" draggable="false">
+        ${i === vis - 1 && n > 1 ? `<span class="mos__ver">Ver las ${n} fotos</span>` : ''}<span class="mos__n">${i + 1} / ${n}</span></button>`;
+    }).join('');
+    mos.scrollLeft = 0;
+  }
+  if (mos) {
+    const css = document.createElement('style');
+    css.textContent = '@media (min-width:768px){.mos__f:nth-child(n+6){display:none}}';
+    document.head.appendChild(css);
+    let actual = 'pileta';
+    $$('[data-lugar]').forEach(b => b.addEventListener('click', () => {
+      if (b.dataset.lugar === actual) return; actual = b.dataset.lugar;
+      $$('[data-lugar]').forEach(x => x.setAttribute('aria-selected', String(x === b)));
+      lugar(actual);
+      if (innerWidth < 768) b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+    }));
+    mos.addEventListener('click', (e) => {
+      const f = e.target.closest('.mos__f'); if (!f) return;
+      const L = CASA[actual];
+      const fotos = L.fotos.map(([w, h], i) => ({ grande: `img/c/${actual}-${String(i + 1).padStart(2, '0')}-1400.webp`, alt: `${L.nombre}, foto ${i + 1}`, w, h }));
+      verFotos(fotos, Number(f.dataset.i), L.nombre);
+    });
+    // la casa entra cuando se ve (así la brocha se luce)
+    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { lugar(actual); o.disconnect(); } }, { rootMargin: '0px 0px -15% 0px' }).observe(mos);
+  }
+
+  /* ---------- cómo llegar: mapa con el pin de Kalá ---------- */
+  const mapa = $('[data-mapa]');
+  if (mapa) {
+    const cargar = () => new Promise((ok, mal) => {
+      const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'; document.head.appendChild(l);
+      const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'; s.onload = ok; s.onerror = mal; document.head.appendChild(s);
+    });
+    new IntersectionObserver(([e], o) => {
+      if (!e.isIntersecting) return; o.disconnect();
+      cargar().then(() => {
+        const L = window.L, P = [-34.909875, -54.852147];
+        const m = L.map($('[data-lienzo]', mapa), { center: [-34.9108, -54.8505], zoom: 15, scrollWheelZoom: false, dragging: !L.Browser.mobile, tap: false, zoomControl: true, attributionControl: true });
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', { maxZoom: 19, subdomains: 'abcd', attribution: '© OpenStreetMap · © CARTO' }).addTo(m);
+        const icono = L.divIcon({ className: '', html: '<div class="pin"><span class="pin__onda"></span><span class="pin__placa">K</span><span class="pin__flor"></span></div>', iconSize: [56, 70], iconAnchor: [28, 70] });
+        L.marker(P, { icon: icono, title: 'Kalá Hotel Boutique', keyboard: false }).addTo(m);
+      }).catch(() => { mapa.innerHTML = '<a class="link" style="position:absolute;inset:0;display:grid;place-items:center" href="https://www.google.com/maps/search/?api=1&query=-34.909875%2C-54.852147" target="_blank" rel="noopener">Ver el mapa en Google Maps</a>'; });
+    }, { rootMargin: '400px 0px' }).observe(mapa);
   }
 
 })();

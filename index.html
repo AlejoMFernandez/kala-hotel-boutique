@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kalá Hotel Boutique · La Barra, Punta del Este</title>
-<meta name="description" content="Hotel boutique de estética griega en Altos de Montoya, La Barra. Elegí tus noches y reservá directo.">
+<meta name="description" content="Hotel boutique de estética griega en Altos de Montoya, La Barra. Mirá cada habitación con todas sus fotos, elegí tus noches y reservá directo por WhatsApp.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kalá Hotel Boutique">
 <meta property="og:title" content="Kalá Hotel Boutique · La Barra, Punta del Este">
-<meta property="og:description" content="Estar bien, en griego. Elegí tus noches en la pileta y pedí tu reserva directo al hotel.">
+<meta property="og:description" content="Estar bien, en griego. Mirá cada habitación con sus fotos, recorré la casa y reservá directo por WhatsApp.">
 <meta property="og:image" content="https://kala-hotel-boutique.vercel.app/img/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -28,7 +28,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!q.has('sinintro'))d
 <link rel="preload" href="img/k043-800.webp" as="image">
 <link rel="preload" href="img/k053-640.webp" as="image">
 <link rel="preload" href="img/k069-800.webp" as="image">
-<link rel="stylesheet" href="css/kala.css?v=5">
+<link rel="stylesheet" href="css/kala.css?v=6">
 </head>
 <body>
 
@@ -59,7 +59,10 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!q.has('sinintro'))d
   <a class="cabeza__logo" href="#top" aria-label="Kalá Hotel Boutique, inicio">
     <svg><use href="#logo-trazo"/></svg><span>HOTEL BOUTIQUE</span>
   </a>
-  <a class="cabeza__accion" href="#noches">Ver noches libres</a>
+  <nav class="cabeza__nav" aria-label="Secciones">
+    <a href="#habitaciones">Habitaciones</a><a href="#dia">Un día en Kalá</a><a href="#casa">La casa</a><a href="#llegar">Cómo llegar</a>
+  </nav>
+  <a class="cabeza__accion" href="#habitaciones">Reservar</a>
 </header>
 
 <main id="top">
@@ -100,20 +103,175 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!q.has('sinintro'))d
       <h1 class="heroB__titulo rv">Estar bien, en griego.</h1>
       <p class="heroB__bajada rv">Casas blancas, balcones azules y una pileta entre palmeras, a 350 m de playa Montoya.</p>
       <div class="heroB__acciones rv">
-        <a class="persiana" href="#noches"><span>Ver noches libres</span></a>
+        <a class="persiana" href="#habitaciones"><span>Ver habitaciones</span></a>
         <span class="nota-google">★ 4,7/5 en Google · 158 reseñas</span>
       </div>
     </div>
   </section>
 
-  <!-- WOW · Tus noches, en la pileta -->
-  <section class="wow" id="noches" aria-labelledby="wow-t">
-    <div class="wow__cabeza">
-      <p class="eyebrow rv">Disponibilidad · reserva directa</p>
-      <h2 id="wow-t" class="wow__titulo rv">Elegí tus noches en el agua.</h2>
-      <p class="wow__ayuda rv">Elegí la habitación y tocá tu llegada y tu salida.</p>
+
+  <!-- HABITACIONES · como en Booking, con la marca en cómo se ve -->
+  <section class="habs" id="habitaciones" aria-labelledby="habs-t">
+    <div class="sec-cabeza">
+      <div>
+        <p class="eyebrow rv">Tres formas de quedarse</p>
+        <h2 id="habs-t" class="sec-titulo rv">Elegí tu habitación.</h2>
+      </div>
+      <div class="cuantos rv" role="group" aria-label="¿Cuántos son?">
+        <span>¿Cuántos son?</span>
+        <button type="button" data-cuantos="2" aria-pressed="false">2</button><button type="button" data-cuantos="3" aria-pressed="false">3</button><button type="button" data-cuantos="4" aria-pressed="false">4</button>
+      </div>
     </div>
-    <div class="pileta rv" id="pileta">
+    <div class="habs__grilla">
+<article class="hab" data-hab="suite" data-cap="3">
+  <div class="car" data-car data-total="10" data-nombre="Suite Superior">
+    <div class="car__pista" data-pista tabindex="0" role="group" aria-label="Fotos de la Suite Superior"><figure class="car__f"><img src="img/r/suite-01-800.webp" alt="Suite Superior, foto 1 de 10" width="1080" height="715" decoding="async" draggable="false"></figure><figure class="car__f"><img src="img/r/suite-02-800.webp" alt="Suite Superior, foto 2 de 10" width="1080" height="715" loading=lazy decoding="async" draggable="false"></figure><figure class="car__f"><img src="img/r/suite-03-800.webp" alt="Suite Superior, foto 3 de 10" width="1080" height="738" loading=lazy decoding="async" draggable="false"></figure><figure class="car__f"><img src="img/r/suite-04-800.webp" alt="Suite Superior, foto 4 de 10" width="1080" height="715" loading=lazy decoding="async" draggable="false"></figure><figure class="car__f"><img src="img/r/suite-05-800.webp" alt="Suite Superior, foto 5 de 10" width="1059" height="1600" loading=lazy decoding="async" draggable="false"></figure><figure class="car__f"><img src="img/r/suite-06-800.webp" alt="Suite Superior, foto 6 de 10" width="1080" height="736" loading=lazy decoding="async" draggable="false"></figure><figure class="car__f"><img src="img/r/suite-07-800.webp" alt="Suite Superior, foto 7 de 10" width="1080" height="715" loading=lazy decoding="async" draggable="false"></figure><figure class="car__f"><img src="img/r/suite-08-800.webp" alt="Suite Superior, foto 8 de 10" width="1059" height="1600" loading=lazy decoding="async" draggable="false"></figure><figure class="car__f"><img src="img/r/suite-09-800.webp" alt="Suite Superior, foto 9 de 10" width="1059" height="1600" loading=lazy decoding="async" draggable="false"></figure><figure class="car__f"><img src="img/r/suite-10-800.webp" alt="Suite Superior, foto 10 de 10" width="1205" height="900" loading=lazy decoding="async" draggable="false"></figure></div>
+    <span class="placa" aria-hidden="true">1</span>
+    <button type="button" class="car__fl car__fl--l" data-paso="-1" aria-label="Foto anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="car__fl car__fl--r" data-paso="1" aria-label="Foto siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button type="button" class="car__grande" data-grande aria-label="Ver las fotos en grande"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    <span class="car__dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="car__n" aria-live="polite"><b data-i>1</b> / 10</span>
+  </div>
+  <div class="hab__cuerpo">
+    <h3 class="hab__nom">Suite Superior</h3>
+    <p class="hab__meta"><span class="hab__cap">Hasta 3 huéspedes</span><span>38 m²</span><span>1 cama super king + 1 individual</span></p>
+    <ul class="hab__tiene"><li>Balcón terraza</li><li>Aire frío/calor</li><li>Minibar</li><li>TV</li><li>Cofre</li><li>Wifi</li></ul>
+    <div class="hab__acc">
+      <button type="button" class="hab__fotos" data-grande>Ver las 10 fotos</button>
+      <button type="button" class="persiana" data-fechas="suite"><span>Ver fechas</span></button>
+    </div>
+  </div>
+</article>
+<article class="hab" data-hab="doble" data-cap="2">
+  <div class="car" data-car data-total="12" data-nombre="Doble Superior">
+    <div class="car__pista" data-pista tabindex="0" role="group" aria-label="Fotos de la Doble Superior"><figure class="car__f"><img src="img/r/doble-01-800.webp" alt="Doble Superior, foto 1 de 12" width="1080" height="739" loading=lazy decoding="async" draggable="false"></figure><figure class="car__f"><img src="img/r/doble-02-800.webp" alt="Doble Superior, foto 2 de 12" width="1059" height="1600" loading=lazy decoding="async" draggable="false"></figure><figure class="car__f"><img src="img/r/doble-03-800.webp" alt="Doble Superior, foto 3 de 12" width="1059" height="1600" loading=lazy decoding="async" draggable="false"></figure><figure class="car__f"><img src="img/r/doble-04-800.webp" alt="Doble Superior, foto 4 de 12" width="1059" height="1600" loading=lazy decoding="async" draggable="false"></figure><figure class="car__f"><img src="img/r/doble-05-800.webp" alt="Doble Superior, foto 5 de 12" width="1059" height="1600" loading=lazy decoding="async" draggable="false"></figure><figure class="car__f"><img src="img/r/doble-06-800.webp" alt="Doble Superior, foto 6 de 12" width="1059" height="1600" loading=lazy decoding="async" draggable="false"></figure><figure class="car__f"><img src="img/r/doble-07-800.webp" alt="Doble Superior, foto 7 de 12" width="1059" height="1600" loading=lazy decoding="async" draggable="false"></figure><figure class="car__f"><img src="img/r/doble-08-800.webp" alt="Doble Superior, foto 8 de 12" width="1024" height="768" loading=lazy decoding="async" draggable="false"></figure><figure class="car__f"><img src="img/r/doble-09-800.webp" alt="Doble Superior, foto 9 de 12" width="1280" height="854" loading=lazy decoding="async" draggable="false"></figure><figure class="car__f"><img src="img/r/doble-10-800.webp" alt="Doble Superior, foto 10 de 12" width="600" height="900" loading=lazy decoding="async" draggable="false"></figure><figure class="car__f"><img src="img/r/doble-11-800.webp" alt="Doble Superior, foto 11 de 12" width="1280" height="851" loading=lazy decoding="async" draggable="false"></figure><figure class="car__f"><img src="img/r/doble-12-800.webp" alt="Doble Superior, foto 12 de 12" width="1205" height="900" loading=lazy decoding="async" draggable="false"></figure></div>
+    <span class="placa" aria-hidden="true">2</span>
+    <button type="button" class="car__fl car__fl--l" data-paso="-1" aria-label="Foto anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="car__fl car__fl--r" data-paso="1" aria-label="Foto siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button type="button" class="car__grande" data-grande aria-label="Ver las fotos en grande"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    <span class="car__dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="car__n" aria-live="polite"><b data-i>1</b> / 12</span>
+  </div>
+  <div class="hab__cuerpo">
+    <h3 class="hab__nom">Doble Superior</h3>
+    <p class="hab__meta"><span class="hab__cap">2 huéspedes</span><span>26 m²</span><span>1 cama king o 2 individuales</span></p>
+    <ul class="hab__tiene"><li>Balcón terraza</li><li>Aire frío/calor</li><li>Minibar</li><li>TV</li><li>Cofre</li><li>Wifi</li></ul>
+    <div class="hab__acc">
+      <button type="button" class="hab__fotos" data-grande>Ver las 12 fotos</button>
+      <button type="button" class="persiana" data-fechas="doble"><span>Ver fechas</span></button>
+    </div>
+  </div>
+</article>
+<article class="hab" data-hab="estudio" data-cap="4">
+  <div class="car" data-car data-total="14" data-nombre="Estudio al jardín">
+    <div class="car__pista" data-pista tabindex="0" role="group" aria-label="Fotos de la Estudio al jardín"><figure class="car__f"><img src="img/r/estudio-01-800.webp" alt="Estudio al jardín, foto 1 de 14" width="1080" height="730" loading=lazy decoding="async" draggable="false"></figure><figure class="car__f"><img src="img/r/estudio-02-800.webp" alt="Estudio al jardín, foto 2 de 14" width="1059" height="1600" loading=lazy decoding="async" draggable="false"></figure><figure class="car__f"><img src="img/r/estudio-03-800.webp" alt="Estudio al jardín, foto 3 de 14" width="1600" height="1067" loading=lazy decoding="async" draggable="false"></figure><figure class="car__f"><img src="img/r/estudio-04-800.webp" alt="Estudio al jardín, foto 4 de 14" width="1059" height="1600" loading=lazy decoding="async" draggable="false"></figure><figure class="car__f"><img src="img/r/estudio-05-800.webp" alt="Estudio al jardín, foto 5 de 14" width="1059" height="1600" loading=lazy decoding="async" draggable="false"></figure><figure class="car__f"><img src="img/r/estudio-06-800.webp" alt="Estudio al jardín, foto 6 de 14" width="1059" height="1600" loading=lazy decoding="async" draggable="false"></figure><figure class="car__f"><img src="img/r/estudio-07-800.webp" alt="Estudio al jardín, foto 7 de 14" width="1059" height="1600" loading=lazy decoding="async" draggable="false"></figure><figure class="car__f"><img src="img/r/estudio-08-800.webp" alt="Estudio al jardín, foto 8 de 14" width="1059" height="1600" loading=lazy decoding="async" draggable="false"></figure><figure class="car__f"><img src="img/r/estudio-09-800.webp" alt="Estudio al jardín, foto 9 de 14" width="1059" height="1600" loading=lazy decoding="async" draggable="false"></figure><figure class="car__f"><img src="img/r/estudio-10-800.webp" alt="Estudio al jardín, foto 10 de 14" width="1059" height="1600" loading=lazy decoding="async" draggable="false"></figure><figure class="car__f"><img src="img/r/estudio-11-800.webp" alt="Estudio al jardín, foto 11 de 14" width="601" height="900" loading=lazy decoding="async" draggable="false"></figure><figure class="car__f"><img src="img/r/estudio-12-800.webp" alt="Estudio al jardín, foto 12 de 14" width="600" height="900" loading=lazy decoding="async" draggable="false"></figure><figure class="car__f"><img src="img/r/estudio-13-800.webp" alt="Estudio al jardín, foto 13 de 14" width="664" height="900" loading=lazy decoding="async" draggable="false"></figure><figure class="car__f"><img src="img/r/estudio-14-800.webp" alt="Estudio al jardín, foto 14 de 14" width="1269" height="848" loading=lazy decoding="async" draggable="false"></figure></div>
+    <span class="placa" aria-hidden="true">3</span>
+    <button type="button" class="car__fl car__fl--l" data-paso="-1" aria-label="Foto anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="car__fl car__fl--r" data-paso="1" aria-label="Foto siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button type="button" class="car__grande" data-grande aria-label="Ver las fotos en grande"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    <span class="car__dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="car__n" aria-live="polite"><b data-i>1</b> / 14</span>
+  </div>
+  <div class="hab__cuerpo">
+    <h3 class="hab__nom">Estudio al jardín</h3>
+    <p class="hab__meta"><span class="hab__cap">Hasta 4 huéspedes</span><span>36 m²</span><span>1 cama king + 2 individuales</span></p>
+    <ul class="hab__tiene"><li>Terraza al jardín</li><li>Cocina</li><li>Cafetera</li><li>Microondas</li><li>Aire frío/calor</li><li>Wifi</li></ul>
+    <div class="hab__acc">
+      <button type="button" class="hab__fotos" data-grande>Ver las 14 fotos</button>
+      <button type="button" class="persiana" data-fechas="estudio"><span>Ver fechas</span></button>
+    </div>
+  </div>
+</article>
+    </div>
+    <p class="habs__nota rv">Todas con baño privado, ropa blanca y desayuno buffet incluido. Check-in desde las 15:00 hs y check-out hasta las 12:00 hs.</p>
+  </section>
+
+  <!-- WOW · Un día en Kalá: de kaliméra a kaliníjta -->
+  <section class="undia" id="dia" aria-labelledby="dia-t">
+    <div class="sec-cabeza sec-cabeza--centro">
+      <div>
+        <p class="eyebrow rv">Un día en Kalá, en griego</p>
+        <h2 id="dia-t" class="sec-titulo rv">De kaliméra a kaliníjta.</h2>
+      </div>
+    </div>
+    <div class="escena rv" data-escena>
+      <div class="escena__fotos" aria-hidden="true">
+        <img class="escena__foto on" data-foto="0" src="img/w1-800.webp" srcset="img/w1-800.webp 800w, img/w1-1600.webp 1080w" sizes="(max-width:767px) 100vw, 1240px" alt="" width="1600" height="1059" loading="lazy" decoding="async" draggable="false">
+        <img class="escena__foto" data-foto="1" src="img/w2-800.webp" srcset="img/w2-800.webp 800w, img/w2-1600.webp 1269w" sizes="(max-width:767px) 100vw, 1240px" alt="" width="1269" height="848" loading="lazy" decoding="async" draggable="false">
+        <img class="escena__foto" data-foto="2" src="img/w3-800.webp" srcset="img/w3-800.webp 800w, img/w3-1600.webp 1205w" sizes="(max-width:767px) 100vw, 1240px" alt="" width="1205" height="900" loading="lazy" decoding="async" draggable="false">
+        <img class="escena__foto" data-foto="3" src="img/w4-800.webp" srcset="img/w4-800.webp 800w, img/w4-1600.webp 1269w" sizes="(max-width:767px) 100vw, 1240px" alt="" width="1269" height="848" loading="lazy" decoding="async" draggable="false">
+        <img class="escena__foto" data-foto="4" src="img/w5-800.webp" srcset="img/w5-800.webp 800w, img/w5-1600.webp 1205w" sizes="(max-width:767px) 100vw, 1240px" alt="" width="1205" height="900" loading="lazy" decoding="async" draggable="false">
+      </div>
+      <div class="escena__pal">
+        <p class="escena__hora" data-hora>8:00 · Buenos días</p>
+        <p class="escena__w" aria-live="polite"><span class="escena__kal">KAL</span><span class="escena__fin" data-fin>IMÉRA</span></p>
+        <p class="escena__gr" data-gr lang="el">Καλημέρα</p>
+        <p class="escena__txt" data-txt>Desayuno buffet de 8:00 a 11:00 hs: jugo exprimido, frutas, croissants y huevos, adentro o afuera frente al jardín.</p>
+      </div>
+      <div class="escena__linea" role="tablist" aria-label="Momentos del día">
+        <span class="escena__sol" data-sol aria-hidden="true"></span>
+        <button type="button" role="tab" aria-selected="true" data-momento="0">8:00<small>Kaliméra</small></button>
+        <button type="button" role="tab" aria-selected="false" data-momento="1">11:00<small>Kaló bánio</small></button>
+        <button type="button" role="tab" aria-selected="false" data-momento="2">14:00<small>Kaló drómo</small></button>
+        <button type="button" role="tab" aria-selected="false" data-momento="3">19:00<small>Kalispéra</small></button>
+        <button type="button" role="tab" aria-selected="false" data-momento="4">22:00<small>Kaliníjta</small></button>
+      </div>
+      <p class="escena__pista" aria-hidden="true"><span class="solo-hover">Arrastrá o tocá una hora</span><span class="solo-touch">Deslizá o tocá una hora</span></p>
+    </div>
+  </section>
+
+  <!-- LA CASA · rincón por rincón -->
+  <section class="casa" id="casa" aria-labelledby="casa-t">
+    <div class="sec-cabeza">
+      <div>
+        <p class="eyebrow rv">Recorré la casa</p>
+        <h2 id="casa-t" class="sec-titulo rv">Kalá, rincón por rincón.</h2>
+      </div>
+    </div>
+    <div class="lugares rv" role="tablist" aria-label="Lugares de la casa"><button type="button" class="lugar" role="tab" aria-selected="true" data-lugar="pileta"><i>1</i>Pileta y jardín<small>13</small></button><button type="button" class="lugar" role="tab" aria-selected="false" data-lugar="desayuno"><i>2</i>Desayuno<small>4</small></button><button type="button" class="lugar" role="tab" aria-selected="false" data-lugar="livings"><i>3</i>Livings y galerías<small>12</small></button><button type="button" class="lugar" role="tab" aria-selected="false" data-lugar="fuera"><i>4</i>La casa por fuera<small>11</small></button><button type="button" class="lugar" role="tab" aria-selected="false" data-lugar="barra"><i>5</i>Bicis y La Barra<small>6</small></button></div>
+    <div class="mos" data-mos aria-live="polite"></div>
+  </section>
+
+  <!-- CÓMO LLEGAR -->
+  <section class="llegar" id="llegar" aria-labelledby="llegar-t">
+    <div class="llegar__txt">
+      <p class="eyebrow rv">Cómo llegar</p>
+      <h2 id="llegar-t" class="sec-titulo rv">Entre pinos, a pasos de Montoya.</h2>
+      <dl class="llegar__datos rv">
+        <div><dt>Dirección</dt><dd>Pedregal s/n, Altos de Montoya · La Barra, Punta del Este</dd></div>
+        <div><dt>Check-in</dt><dd>desde las 15:00 hs</dd></div>
+        <div><dt>Check-out</dt><dd>hasta las 12:00 hs</dd></div>
+        <div><dt>Desayuno</dt><dd>de 8:00 a 11:00 hs</dd></div>
+        <div><dt>Además</dt><dd>Estacionamiento sin cargo y bicis para ir a la playa</dd></div>
+      </dl>
+      <div class="llegar__acc rv">
+        <a class="persiana" href="https://wa.me/59894901100?text=Hola%20Kal%C3%A1!%20Quer%C3%ADa%20consultar%20por%20una%20reserva." target="_blank" rel="noopener"><span>Escribir por WhatsApp</span></a>
+        <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=-34.909875%2C-54.852147" target="_blank" rel="noopener">Abrir en Google Maps</a>
+      </div>
+    </div>
+    <div class="mapa rv" data-mapa role="region" aria-label="Mapa: Kalá en Altos de Montoya, La Barra"><div class="mapa__lienzo" data-lienzo></div></div>
+  </section>
+
+</main>
+
+<footer class="pie">
+  <svg class="pie__logo" aria-label="Kalá"><use href="#logo-trazo"/></svg>
+  <p>Pedregal s/n, Altos de Montoya · La Barra, Punta del Este, Uruguay</p>
+  <p><a href="https://wa.me/59894901100" target="_blank" rel="noopener">WhatsApp +598 94 901 100</a></p>
+  <p class="pie__credito">Sitio desarrollado por <a href="https://alejomfernandez.com.ar" target="_blank" rel="noopener">Alejo Martín Fernández</a></p>
+</footer>
+
+<!-- Popup: Ver fechas (la pileta) -->
+<dialog class="fechas" id="fechas" aria-labelledby="fechas-t">
+  <div class="fechas__cabeza">
+    <div>
+      <p class="eyebrow">Disponibilidad · reserva por WhatsApp</p>
+      <h2 id="fechas-t" class="fechas__titulo">Elegí tus noches en el agua.</h2>
+    </div>
+    <button type="button" class="cerrar" data-cerrar-dialogo aria-label="Cerrar">×</button>
+  </div>
+    <div class="pileta" id="pileta">
       <div class="pileta__borde">
     <div class="toallas" role="radiogroup" aria-label="Habitación">
       <button type="button" class="toalla" role="radio" aria-checked="true" data-hab="doble"><span class="l">Doble Superior</span><span class="c">Doble</span></button>
@@ -147,16 +305,21 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!q.has('sinintro'))d
         <div class="pileta__ley" aria-hidden="true"><span><i class="lib"></i>Libre</span><span><i class="occ"></i>Ocupada</span><span><i class="sel"></i>Tus noches</span><span>Check-in 15:00 hs · check-out 12:00 hs</span></div>
       </div>
     </div>
-  </section>
+</dialog>
 
-</main>
+<!-- Visor de fotos -->
+<dialog class="visor" id="visor" aria-label="Fotos">
+  <div class="visor__barra">
+    <p class="visor__tit" data-visor-tit></p>
+    <p class="visor__n" data-visor-n></p>
+    <button type="button" class="cerrar cerrar--claro" data-cerrar-dialogo aria-label="Cerrar">×</button>
+  </div>
+  <div class="visor__pista" data-visor-pista tabindex="0"></div>
+  <button type="button" class="car__fl car__fl--l visor__fl" data-visor-paso="-1" aria-label="Foto anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button type="button" class="car__fl car__fl--r visor__fl" data-visor-paso="1" aria-label="Foto siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+</dialog>
 
-<footer class="pie">
-  <svg class="pie__logo" aria-label="Kalá"><use href="#logo-trazo"/></svg>
-  <p>Pedregal s/n, Altos de Montoya · La Barra, Punta del Este, Uruguay</p>
-  <p class="pie__credito">Sitio desarrollado por <a href="https://alejomfernandez.com.ar" target="_blank" rel="noopener">Alejo Martín Fernández</a></p>
-</footer>
-
-<script src="js/kala.js?v=5" defer></script>
+<script>window.CASA={"pileta":{"nombre":"Pileta y jard\u00edn","fotos":[[1269,848],[1269,848],[1269,848],[1205,900],[1205,900],[1200,900],[1269,848],[596,900],[1205,900],[1280,851],[1600,1064],[1269,848],[1280,853]]},"desayuno":{"nombre":"Desayuno","fotos":[[1080,715],[1080,715],[1280,850],[757,900]]},"livings":{"nombre":"Livings y galer\u00edas","fotos":[[1205,900],[1080,715],[1059,1600],[1280,850],[1205,900],[1280,853],[1280,853],[1205,900],[601,900],[1080,1402],[1059,1600],[1269,848]]},"fuera":{"nombre":"La casa por fuera","fotos":[[1280,853],[1600,1068],[1059,1600],[800,800],[1280,853],[1269,848],[1280,851],[1059,1600],[1059,1600],[601,900],[1280,851]]},"barra":{"nombre":"Bicis y La Barra","fotos":[[1205,900],[600,900],[600,900],[600,900],[1024,768],[800,600]]}};</script>
+<script src="js/kala.js?v=6" defer></script>
 </body>
 </html>
