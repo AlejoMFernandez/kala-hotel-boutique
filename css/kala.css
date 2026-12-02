@@ -490,3 +490,4 @@ dialog::backdrop{background:rgba(12,31,58,.58)}
   .undia,.casa,.habs,.llegar{padding-top:56px;padding-bottom:56px}
   .mos{grid-template-rows:repeat(2,140px)}
 }
+.mapa .leaflet-tile-pane{filter:saturate(.55) sepia(.12) brightness(1.03)}

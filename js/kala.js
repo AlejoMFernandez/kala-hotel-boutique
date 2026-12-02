@@ -426,7 +426,7 @@
       cargar().then(() => {
         const L = window.L, P = [-34.909875, -54.852147];
         const m = L.map($('[data-lienzo]', mapa), { center: [-34.9108, -54.8505], zoom: 15, scrollWheelZoom: false, dragging: !L.Browser.mobile, tap: false, zoomControl: true, attributionControl: true });
-        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', { maxZoom: 19, subdomains: 'abcd', attribution: '© OpenStreetMap · © CARTO' }).addTo(m);
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' }).addTo(m);
         const icono = L.divIcon({ className: '', html: '<div class="pin"><span class="pin__onda"></span><span class="pin__placa">K</span><span class="pin__flor"></span></div>', iconSize: [56, 70], iconAnchor: [28, 70] });
         L.marker(P, { icon: icono, title: 'Kalá Hotel Boutique', keyboard: false }).addTo(m);
       }).catch(() => { mapa.innerHTML = '<a class="link" style="position:absolute;inset:0;display:grid;place-items:center" href="https://www.google.com/maps/search/?api=1&query=-34.909875%2C-54.852147" target="_blank" rel="noopener">Ver el mapa en Google Maps</a>'; });
