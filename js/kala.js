@@ -53,9 +53,9 @@
 
   /* ---------- WOW: la pileta ---------- */
   const HABS = {
-    doble:   { nombre: 'Doble Superior', foto: 'img/k068-800.webp', precio: 133, detalle: '1 cama king · balcón terraza' },
-    suite:   { nombre: 'Suite Superior', foto: 'img/k075-800.webp', precio: 168, detalle: 'super king + individual · balcón' },
-    estudio: { nombre: 'Estudio al jardín', foto: 'img/k035-800.webp', precio: 152, detalle: 'con cocina · vista al jardín' },
+    doble:   { art: 'la', nombre: 'Doble Superior', foto: 'img/k068-800.webp', precio: 133, detalle: '1 cama king · balcón terraza' },
+    suite:   { art: 'la', nombre: 'Suite Superior', foto: 'img/k075-800.webp', precio: 168, detalle: 'super king + individual · balcón' },
+    estudio: { art: 'el', nombre: 'Estudio al jardín', foto: 'img/k035-800.webp', precio: 152, detalle: 'con cocina · vista al jardín' },
   };
   const MIN_NOCHES = 2, WA = '59894901100'; // WhatsApp publicado en kalahotel.com/hab
   const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
@@ -171,14 +171,14 @@
     function fCorta(f) { const d = deIso(f); return `${DS[d.getDay()]} ${d.getDate()} ${MESES[d.getMonth()].slice(0, 3)}`; }
     function mostrarFlota() {
       const H0 = HABS[st.hab], n = noches(st.ini, st.sal), total = n * H0.precio;
-      const txt = `Hola Kalá! Quería reservar la ${H0.nombre} del ${fCorta(st.ini)} al ${fCorta(st.sal)} (${n} noches). ¿Está disponible?`;
+      const txt = `Hola Kalá! Quería reservar ${H0.art} ${H0.nombre} del ${fCorta(st.ini)} al ${fCorta(st.sal)} (${n} noches). ¿Está disponible?`;
       flotaIn.innerHTML = `
         <img class="flota__foto" src="${H0.foto}" alt="" width="84" height="84">
         <p class="flota__hab">${H0.nombre}</p>
         <p class="flota__fechas">${n} noches · ${fCorta(st.ini)} → ${fCorta(st.sal)}<br>${H0.detalle}</p>
         <div class="flota__pie">
           <p class="flota__total">${dinero(total)}<small>${dinero(H0.precio)} la noche</small></p>
-          <a class="persiana" href="https://wa.me/${WA}?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener"><span class="largo">Reservar por WhatsApp</span><span class="corto">Reservar</span></a>
+          <a class="persiana" href="https://wa.me/${WA}?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener"><span class="largo">Reservar por WhatsApp</span><span class="corto">Por WhatsApp</span></a>
         </div>`;
       flotaIn.querySelector('.flota__foto')?.addEventListener('load', (e) => { e.target.style.animation = 'none'; }, { once: true });
       flota.hidden = false; guia.hidden = true;
@@ -352,6 +352,7 @@
       hora.textContent = m.hora; gr.textContent = m.gr; txt.textContent = m.txt;
       reanim(hora); reanim(gr); reanim(txt);
       botones.forEach((b, k) => b.setAttribute('aria-selected', String(k === n)));
+      escena.classList.toggle('noche', n === 4);
       ponerSol();
     }
     const parar = () => { quieto = true; clearInterval(auto); auto = null; };
